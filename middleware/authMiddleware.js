@@ -24,10 +24,13 @@ const protect = async (req, res, next) => {
       });
     }
   } catch (error) {
-    return res.status(401).json({
-      message: "Token failed",
-    });
-  }
+  console.log("JWT ERROR:", error);
+
+  return res.status(401).json({
+    message: "Token failed",
+    error: error.message,
+  });
+}
 };
 
 module.exports = { protect };
